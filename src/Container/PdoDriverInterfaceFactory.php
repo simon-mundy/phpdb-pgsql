@@ -31,11 +31,12 @@ final class PdoDriverInterfaceFactory
                 'Container is missing a config service',
             );
         }
-        $config               = $container->get('config');
-        $connectionParameters = $options['connection']
-            ?? $config[$requestedName]['connection']
-            ?? $config[AdapterInterface::class]['adapters'][$requestedName]['connection']
-            ?? null;
+        $config = $container->get('config');
+        $connectionParameters =
+            $options['connection']
+                ?? $config[$requestedName]['connection']
+                ?? $config[AdapterInterface::class]['adapters'][$requestedName]['connection']
+                ?? null;
         $connection = $container->build(Pdo\Connection::class, ['connection' => $connectionParameters]);
         return new Pdo\Driver(
             connection: $connection,
